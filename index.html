@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بموت فيكي</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #060508;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+    }
+
+    .scene {
+      position: relative;
+      width: min(88vw, 620px);
+      height: min(88vw, 620px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: heartbeat 1.5s infinite ease-in-out;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 35px rgba(255, 25, 75, 0.75))
+              drop-shadow(0 0 80px rgba(255, 15, 60, 0.4));
+    }
+
+    .message {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff5f8;
+      font-size: clamp(1.8rem, 5vw, 3.3rem);
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.9),
+        0 0 28px rgba(255, 45, 95, 0.95),
+        0 0 55px rgba(220, 0, 50, 0.85);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .music-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(20, 12, 16, 0.88);
+      border: 1px solid rgba(255, 60, 110, 0.35);
+      backdrop-filter: blur(8px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffe6ee;
+      font-size: 0.9rem;
+      z-index: 10;
+      max-width: 95vw;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .music-btn {
+      background: linear-gradient(135deg, #ff2e63, #b50036);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .music-btn:hover {
+      opacity: 0.92;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+      14% {
+        transform: scale(1.07);
+      }
+      28% {
+        transform: scale(0.99);
+      }
+      42% {
+        transform: scale(1.05);
+      }
+      70% {
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <svg viewBox="0 0 512 480" aria-hidden="true">
+      <defs>
+        <radialGradient id="heartGrad" cx="50%" cy="38%" r="65%">
+          <stop offset="0%" stop-color="#ff5c8a" />
+          <stop offset="48%" stop-color="#ff1e56" />
+          <stop offset="100%" stop-color="#990029" />
+        </radialGradient>
+        <linearGradient id="shineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+          <stop offset="60%" stop-color="#ffffff" stop-opacity="0.05" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <path
+        d="M256 448
+           C256 448 36 305 36 146
+           C36 72 92 24 156 24
+           C204 24 238 52 256 88
+           C274 52 308 24 356 24
+           C420 24 476 72 476 146
+           C476 305 256 448 256 448 Z"
+        fill="url(#heartGrad)"
+      />
+
+      <path
+        d="M156 42
+           C104 42 58 82 58 146
+           C58 215 110 280 165 325
+           C135 265 125 190 155 125
+           C178 78 215 55 248 48
+           C222 44 190 42 156 42 Z"
+        fill="url(#shineGrad)"
+      />
+    </svg>
+
+    <div class="message">بموت فيكي</div>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="Ravyn Lenae - Love Me Not (Lyrics).mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="music-bar">
+    <button class="music-btn" id="toggleMusic" type="button">▶ تشغيل الأغنية</button>
+    <span id="musicStatus">Ravyn Lenae - Love Me Not (Lyrics)</span>
+  </div>
+
+  <script>
+    const audio = document.getElementById("bgMusic");
+    const btn = document.getElementById("toggleMusic");
+    const statusText = document.getElementById("musicStatus");
+
+    function updateUI(playing) {
+      btn.textContent = playing ? "⏸ إيقاف الأغنية" : "▶ تشغيل الأغنية";
+      statusText.textContent = playing
+        ? "شغالة: Ravyn Lenae - Love Me Not (Lyrics)"
+        : "Ravyn Lenae - Love Me Not (Lyrics)";
+    }
+
+    btn.addEventListener("click", async () => {
+      try {
+        if (audio.paused) {
+          await audio.play();
+          updateUI(true);
+        } else {
+          audio.pause();
+          updateUI(false);
+        }
+      } catch (err) {
+        statusText.textContent = "تأكد إن ملف الأغنية في نفس فولدر ملف HTML";
+      }
+    });
+  </script>
+</body>
+</html>
